@@ -5,7 +5,7 @@ from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Optional
-from rag import process_file, query_rag, get_categories
+from rag import process_file, query_rag, get_categories, list_vault_files, delete_from_vault, delete_category_from_vault
 
 app = FastAPI(title="NeuroVault API")
 
@@ -33,6 +33,27 @@ def read_root():
 def list_folders():
     """Returns a list of all existing folders in the vault."""
     return {"folders": get_categories()}
+
+@app.get("/files")
+def list_files():
+    """Returns all files in the vault."""
+    return {"files": list_vault_files()}
+
+@app.delete("/delete_file")
+async def delete_file(path: str):
+    """Deletes a specific file."""
+    success = delete_from_vault(path)
+    if not success:
+        raise HTTPException(status_code=404, detail="File not found or deletion failed")
+    return {"status": "success", "message": "File deleted"}
+
+@app.delete("/delete_category")
+async def delete_category(category: str):
+    """Deletes an entire folder/category."""
+    success = delete_category_from_vault(category)
+    if not success:
+        raise HTTPException(status_code=404, detail="Category not found or deletion failed")
+    return {"status": "success", "message": "Category deleted"}
 
 @app.post("/upload")
 async def upload_document(

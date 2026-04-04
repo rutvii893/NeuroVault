@@ -1,93 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 :root {
-  --bg-color: #0a0a0c;
-  --card-bg: rgba(20, 20, 25, 0.6);
-  --accent-color: #00f2ff;
-  --accent-secondary: #0072ff;
+  --bg-dark: #030303;
+  --bg-card: rgba(20, 20, 25, 0.7);
+  --accent-primary: #00f2ff;
+  --accent-secondary: #7000ff;
+  --accent-gradient: linear-gradient(135deg, #00f2ff 0%, #7000ff 100%);
   --text-primary: #ffffff;
-  --text-secondary: #94a3b8;
-  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --text-secondary: rgba(255, 255, 255, 0.7);
   --border-glass: rgba(255, 255, 255, 0.08);
+  --shadow-neon: 0 0 15px rgba(0, 242, 255, 0.2);
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  background-color: var(--bg-color);
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
   color: var(--text-primary);
-  font-family: var(--font-main);
-  overflow-x: hidden;
-  line-height: 1.6;
-  /* Steady, static gradient */
-  background: radial-gradient(circle at top right, #111116 0%, #0a0a0c 100%);
-  background-attachment: fixed;
-}
-
-#root {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  overflow-x: hidden;
+  position: relative;
 }
 
-/* Static Professional Glassmorphism */
+/* Neural Grid Background Animation - Kept from previous version as it was liked */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: -2;
+  animation: grid-move 60s linear infinite;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 0%, var(--bg-dark) 80%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes grid-move {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 1000px; }
+}
+
 .glass {
-  background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border-glass);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
 }
 
 .hero-text {
-  font-size: 3rem;
-  font-weight: 800;
-  letter-spacing: -1px;
-  background: linear-gradient(135deg, #fff 0%, var(--accent-color) 100%);
+  background: var(--accent-gradient);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
-  margin-bottom: 1rem;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
-/* Buttons */
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent-color), var(--accent-secondary));
-  color: #000;
+  background: var(--accent-gradient);
+  color: white;
   border: none;
-  padding: 1rem 2.5rem;
+  padding: 0.8rem 1.6rem;
   border-radius: 12px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.2s;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 0.85rem;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(112, 0, 255, 0.4);
 }
 
-.btn-primary:disabled {
-  background: #333;
-  color: #666;
-  cursor: not-allowed;
+.input-field {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  color: white;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.input-field:focus {
+  border-color: var(--accent-primary);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0c;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #222;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 10px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-color);
+
+.vault-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.file-card {
+  padding: 1.5rem;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+.file-card:hover {
+  background: rgba(255, 255, 255, 0.03);
+  transform: scale(1.02);
+}
+
+.delete-btn {
+  color: #ff4d4d;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: var(--transition-smooth);
 }
